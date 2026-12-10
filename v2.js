@@ -1,0 +1,34 @@
+// v2: polacco e inglese solo nella loro lingua, animazioni, foto di Verde
+const LXD={it:{l:'🔊 Ascolta',ph:'scrivi qui',c:'Controlla ✔',n:'Avanti ➜',b:'Quasi! Risposta giusta:',g:['Bravissima!','Evviva!','Perfetto!','Che brava!'],s:'Serie'},
+pl:{l:'🔊 Posłuchaj',ph:'napisz tutaj',c:'Sprawdź ✔',n:'Dalej ➜',b:'Prawie! Poprawna odpowiedź:',g:['Brawo!','Super!','Świetnie!','Doskonale!'],s:'Seria'},
+en:{l:'🔊 Listen',ph:'write here',c:'Check ✔',n:'Next ➜',b:'Almost! The right answer is:',g:['Well done!','Great job!','Perfect!','Awesome!'],s:'Streak'}};
+const LX=q=>LXD[(WORLDS.find(w=>w.t.includes(q.t))||{}).id]||LXD.it;
+// --- Polacco ---
+const sp2=o=>i=>({p:'Jakiej litery brakuje?',em:i[0].replace(i[1],'_'),a:i[1],o,fixed:1,sp:{t:i[0],l:'pl'},say:{t:i[0],l:'pl'},ex:'Poprawnie piszemy: '+i[0]+'.'});
+T.ou.b=sp2(['ó','u']);T.rz.b=sp2(['rz','ż']);T.ch.b=sp2(['ch','h']);
+const vm=l=>(i,all)=>{const P=l=='pl',o=sh(all.filter(x=>x[0]!=i[0])),ex=(P?'To jest: ':'It is: ')+i[0]+'.';
+if(Math.random()<.5)return{p:P?'Posłuchaj i wybierz obrazek':'Listen and choose the picture',em:'🔊',sp:{t:i[0],l},auto:1,a:i[2],o:[...new Set([i[2],...o.map(x=>x[2])])].slice(0,4),ex};
+return{p:P?'Co to jest?':'What is it?',em:i[2],a:i[0],o:[i[0],...o.slice(0,3).map(x=>x[0])],say:{t:i[0],l},sp:{t:i[0],l},ex}};
+T.pvoc.b=vm('pl');['ean','eco','efa','enu','ecasa'].forEach(k=>T[k].b=vm('en'));
+const g4=l=>i=>({p:l=='pl'?'Uzupełnij zdanie':'Complete the sentence',em:i[0],a:i[1],o:[i[1],i[2],i[3]],ex:i[4],say:{t:i[0].replace(/\(.*\)/,'').replace('___',i[1]).trim(),l}});
+T.pgram.b=g4('pl');T.efr.b=g4('en');
+T.pgram.pool=[['Ja ___ w domu.','jestem','jesteś','jest','Z „ja” mówimy: jestem.'],['Ty ___ w szkole.','jesteś','jestem','jest','Z „ty” mówimy: jesteś.'],['Mama ___ w kuchni.','jest','jestem','jesteś','Z „mama” mówimy: jest.'],['My ___ w parku.','jesteśmy','jestem','jesteście','Z „my” mówimy: jesteśmy.'],['Oni ___ w domu.','są','jest','jestem','Z „oni” mówimy: są.'],['Ja ___ psa.','mam','masz','ma','Z „ja” mówimy: mam.'],['Ty ___ kota.','masz','mam','ma','Z „ty” mówimy: masz.'],['Ala ___ kota.','ma','mam','masz','Z „Ala” mówimy: ma.'],['Widzę ___. (pies)','psa','pies','psu','Widzę kogo? Widzę psa.'],['Mam ___. (mama)','mamę','mama','mamy','Mam kogo? Mam mamę.'],['Idę do ___. (szkoła)','szkoły','szkoła','szkole','Idę dokąd? Idę do szkoły.'],['Jestem w ___. (szkoła)','szkole','szkoła','szkoły','Jestem gdzie? Jestem w szkole.'],['Dzieci ___ w ogrodzie.','bawią się','bawi się','bawimy się','Z „dzieci” mówimy: bawią się.'],['Ala i Ola ___ do szkoły.','idą','idzie','idę','Ala i Ola to „one”: idą.']];
+T.plett.pool=T.plett.pool.map(i=>[i[0],i[1].replace(/\s*\(.*\)/,''),i[2],i[3],i[4],'Poprawna odpowiedź: '+i[2]+'.']);
+const dl=l=>i=>({type:'w',l,p:l=='pl'?'Posłuchaj i napisz słowo':'Listen and write the word',em:'🔊',a:i,sp:{t:i,l},auto:1,ex:(l=='pl'?'Poprawnie: ':'Correct spelling: ')+i});
+T.pdett.b=dl('pl');T.edett.b=dl('en');
+// --- Inglese ---
+T.efr.pool=[['I ___ a brother.','have','has','is','I → have. He/she → has.'],['She ___ a cat.','has','have','am','She → has.'],['I ___ happy.','am','is','are','I → am.'],['He ___ a bike.','has','have','are','He → has.'],['They ___ my friends.','are','is','am','They → are.'],['We ___ at school.','are','is','am','We → are.'],['It ___ a red car.','is','are','am','It → is.'],['___ you have a dog?','Do','Does','Is','Do you have…?'],['This is ___ apple.','an','a','two','Before a vowel we say “an”.'],['This is ___ dog.','a','an','two','Before a consonant we say “a”.'],['What ___ your name?','is','am','are','What is your name?'],['How old ___ you?','are','is','am','How old are you?'],['I can ___.','swim','swims','swimming','After “can” the verb stays the same.'],['The bird ___ in the sky.','flies','fly','flying','The bird = it → flies.'],['My mum ___ a cake.','makes','make','making','My mum = she → makes.'],['I ___ pizza.','like','likes','liking','I like pizza.'],['Tom ___ milk.','likes','like','liking','Tom = he → likes.'],['The cat is ___ the box.','in','is','are','The cat is in the box.']];
+T.elett.pool=T.elett.pool.map(i=>[i[0],i[1],i[2],i[3],i[4],'The answer is: '+i[2]+'.']);
+// --- Animazioni ---
+document.head.insertAdjacentHTML('beforeend','<style>.av{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid #ffc93c;box-shadow:0 4px 0 rgba(0,0,0,.15)}.prog,.prog i{overflow:visible!important}.prog i{position:relative}.run{position:absolute;right:-14px;top:-12px;font-size:24px;animation:fly .8s ease-in-out infinite alternate}@keyframes fly{to{transform:translateY(-4px) rotate(8deg)}}.qa{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(14px)}}.cf{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall linear forwards;z-index:9}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}.sk{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#ff7a1a;color:#fff;border-radius:22px;padding:8px 20px;font-size:22px;font-weight:bold;animation:skk 1.6s forwards;z-index:9}@keyframes skk{10%{transform:translateX(-50%) scale(1.3)}80%{opacity:1}to{opacity:0}}.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:10;font-size:28px;text-align:center}.ov b{font-size:120px;animation:mp .9s}@keyframes mp{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3) rotate(10deg)}to{transform:scale(1)}}.pip.pop{animation:jump .6s}@keyframes jump{30%{transform:translateY(-30px) scale(1.25)}60%{transform:translateY(0) rotate(-12deg)}}</style>');
+function rain(n){const E=['⭐','🎉','✨','🎈','💛','🌟'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='cf';s.textContent=pk(E);s.style.left=rnd(96)+'%';s.style.animationDuration=(1.6+Math.random()*1.8)+'s';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}}
+burst=()=>rain(12);
+const _ans=ans,_show=show,_end=end,_home=home;
+ans=function(k){if(L.done)return;const s0=S.stars,l0=lv();_ans(k);const g=!!document.querySelector('.f.g');L.st=g?(L.st||0)+1:0;
+if(g&&L.st>=3){const d=document.createElement('div');d.className='sk';d.textContent='🔥 '+LX(L.q).s+' ×'+L.st;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+const M=[[10,'🥉'],[50,'🥈'],[100,'🥇'],[200,'🏅'],[400,'🏆']].find(m=>s0<m[0]&&S.stars>=m[0]);
+if(M||lv()>l0)setTimeout(()=>{const o=document.createElement('div');o.className='ov';o.innerHTML=`<b>${M?M[1]:'⬆️'}</b>${M?'Nuova medaglia!':'Livello '+lv()+'!'}`;o.onclick=()=>o.remove();document.body.appendChild(o);rain(30);setTimeout(()=>o.remove(),3500)},900)};
+show=function(q){_show(q);const i=document.querySelector('.prog i');if(i)i.innerHTML='<b class=run>🚀</b>'};
+end=function(){_end();if(L.ok>=6)rain(34)};
+home=function(){_home();const m=document.querySelector('.mas');if(m)m.innerHTML='<img class=av src=avatar.jpg alt="Verde">'};
+home();
