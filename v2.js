@@ -1,7 +1,7 @@
 // v2: polacco e inglese solo nella loro lingua, animazioni, foto di Verde
-const LXD={it:{l:'🔊 Ascolta',ph:'scrivi qui',c:'Controlla ✔',n:'Avanti ➜',b:'Quasi! Risposta giusta:',g:['Bravissima!','Evviva!','Perfetto!','Che brava!'],s:'Serie'},
-pl:{l:'🔊 Posłuchaj',ph:'napisz tutaj',c:'Sprawdź ✔',n:'Dalej ➜',b:'Prawie! Poprawna odpowiedź:',g:['Brawo!','Super!','Świetnie!','Doskonale!'],s:'Seria'},
-en:{l:'🔊 Listen',ph:'write here',c:'Check ✔',n:'Next ➜',b:'Almost! The right answer is:',g:['Well done!','Great job!','Perfect!','Awesome!'],s:'Streak'}};
+const LXD={it:{l:'🔊 Ascolta',ph:'scrivi qui',c:'Controlla ✔',n:'Avanti ➜',b:'Quasi! Risposta giusta:',g:['Bravissima!','Evviva!','Perfetto!','Che brava!'],s:'Serie',m:'Nuova medaglia!',v:'Livello'},
+pl:{l:'🔊 Posłuchaj',ph:'napisz tutaj',c:'Sprawdź ✔',n:'Dalej ➜',b:'Prawie! Poprawna odpowiedź:',g:['Brawo!','Super!','Świetnie!','Doskonale!'],s:'Seria',m:'Nowy medal!',v:'Poziom'},
+en:{l:'🔊 Listen',ph:'write here',c:'Check ✔',n:'Next ➜',b:'Almost! The right answer is:',g:['Well done!','Great job!','Perfect!','Awesome!'],s:'Streak',m:'New medal!',v:'Level'}};
 const LX=q=>LXD[(WORLDS.find(w=>w.t.includes(q.t))||{}).id]||LXD.it;
 // --- Polacco ---
 const sp2=o=>i=>({p:'Jakiej litery brakuje?',em:i[0].replace(i[1],'_'),a:i[1],o,fixed:1,sp:{t:i[0],l:'pl'},say:{t:i[0],l:'pl'},ex:'Poprawnie piszemy: '+i[0]+'.'});
@@ -27,7 +27,7 @@ const _ans=ans,_show=show,_end=end,_home=home;
 ans=function(k){if(L.done)return;const s0=S.stars,l0=lv();_ans(k);const g=!!document.querySelector('.f.g');L.st=g?(L.st||0)+1:0;
 if(g&&L.st>=3){const d=document.createElement('div');d.className='sk';d.textContent='🔥 '+LX(L.q).s+' ×'+L.st;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
 const M=[[10,'🥉'],[50,'🥈'],[100,'🥇'],[200,'🏅'],[400,'🏆']].find(m=>s0<m[0]&&S.stars>=m[0]);
-if(M||lv()>l0)setTimeout(()=>{const o=document.createElement('div');o.className='ov';o.innerHTML=`<b>${M?M[1]:'⬆️'}</b>${M?'Nuova medaglia!':'Livello '+lv()+'!'}`;o.onclick=()=>o.remove();document.body.appendChild(o);rain(30);setTimeout(()=>o.remove(),3500)},900)};
+const q0=L.q;if(M||lv()>l0)setTimeout(()=>{const o=document.createElement('div');o.className='ov';o.innerHTML=`<b>${M?M[1]:'⬆️'}</b>${M?LX(q0).m:LX(q0).v+' '+lv()+'!'}`;o.onclick=()=>o.remove();document.body.appendChild(o);rain(30);setTimeout(()=>o.remove(),3500)},900)};
 show=function(q){_show(q);const i=document.querySelector('.prog i');if(i)i.innerHTML='<b class=run>🚀</b>'};
 end=function(){_end();if(L.ok>=6)rain(34)};
 home=function(){_home();const m=document.querySelector('.mas');if(m)m.innerHTML='<img class=av src=avatar.jpg alt="Verde">'};

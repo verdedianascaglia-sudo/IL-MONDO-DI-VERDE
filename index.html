@@ -118,4 +118,4 @@ function parent(){const rows=WORLDS.map(w=>`<h3>${w.ic} ${w.s}</h3><table><tr><t
 $('#app').innerHTML=`<button class=back onclick=home()>⬅ Indietro</button><h2>Progressi di Verde</h2><p>⭐ ${S.stars} stelle · livello ${lv()}. Gli argomenti con più errori vengono proposti più spesso.</p>${rows}<h3>Ultimi errori</h3><table>${S.log.slice(0,15).map(e=>`<tr><td>${e.p}</td><td>${e.g||'–'}</td><td>${e.a}</td></tr>`).join('')||'<tr><td>Nessun errore, per ora!</td></tr>'}</table><button class=lock onclick="confirm('Cancellare tutti i progressi?')&&(S={stars:0,t:{},log:[]},save(),home())">Azzera progressi</button>`}
 home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><script src="extra.js"></script><script src="v2.js"></script></body></html>
+</script><script src="extra.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v4.js"></script><script src="v5.js"></script><script src="v6.js"></script><script src="v7.js"></script></body></html>
