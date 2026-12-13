@@ -6,9 +6,9 @@ $('#app').innerHTML=`<button class=back onclick="world('${id}')">⬅ ${D.menu}</
 const ar=$('#ar');
 const mq=()=>{for(let n=0;n<40;n++){const t=pk(w.t),T0=T[t];if(!T0)continue;const s=st(t);let q;try{q=T0.g?T0.g(s.ok):T0.b(pk(T0.pool.slice(0,Math.min(T0.pool.length,Math.max(16,5+s.ok)))),T0.pool)}catch(e){continue}if(q.type=='w'||q.tx||q.mem||!q.o||q.o.length<2||q.o.length>4)continue;q.t=t;const kk=qk(q);if(g.seen.has(kk)&&n<35)continue;g.seen.add(kk);return q}};
 const hud=()=>{$('#hh').textContent=hearts(g.h);$('#sc').textContent='⭐ '+g.sc};
-const sp=()=>42+Math.min(110,g.sc*6);
-const rd=()=>{if(g.tok!==G||g.done)return;g.bs.forEach(b=>b.e.remove());g.bs=[];const q=g.q=mq(),ops=sh(q.o),n=ops.length;$('#pt').innerHTML=`${R.hi}<br><b>${q.p}</b><div class=em>${q.em||''}</div>`;if(q.sp)say(q.sp.t,q.sp.l);
-ops.forEach((o,i)=>{const e=document.createElement('button');e.className='bb';e.textContent=o;e.style.left=((i+.5)/n*100)+'%';ar.appendChild(e);const b={e,o,y:-60-rnd(140)-(i%2)*40};g.bs.push(b);e.onclick=()=>tap(b)})};
+const sp=()=>58+Math.min(120,g.sc*7);
+const rd=()=>{if(g.tok!==G||g.done||!$('#ar'))return;g.bs.forEach(b=>b.e.remove());g.bs=[];const q=g.q=mq(),ops=sh(q.o),n=ops.length;$('#pt').innerHTML=`${R.hi}<br><b>${q.p}</b><div class=em>${q.em||''}</div>`;if(q.sp)say(q.sp.t,q.sp.l);
+ops.forEach((o,i)=>{const e=document.createElement('button');e.className='bb';e.textContent=o;e.style.left=((i+.5)/n*100)+'%';ar.appendChild(e);const b={e,o,y:-50-rnd(50)-(i%2)*40};g.bs.push(b);e.onclick=()=>tap(b)})};
 const isC=b=>nz(b.o)==nz(g.q.a);
 const tap=b=>{if(g.lock||g.done||b.e.disabled)return;const s=st(g.q.t);
 if(isC(b)){g.sc++;s.ok++;s.r.push(1);s.r=s.r.slice(-10);b.e.classList.add('pop');beep(660);if(g.q.say)say(g.q.say.t,g.q.say.l);g.lock=1;hud();setTimeout(()=>{g.lock=0;rd()},500)}
