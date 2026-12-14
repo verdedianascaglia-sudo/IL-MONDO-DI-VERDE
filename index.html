@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},rnd=n=>Math.random()*n|0,pk=a=>a[rnd(a.length)];
-let S;try{S=JSON.parse(localStorage.getItem('verde1'))}catch(e){}S=S||{stars:0,t:{},log:[]};
+let S;try{S=JSON.parse(localStorage.getItem('verde1'))}catch(e){}if(!S||typeof S!='object'||Array.isArray(S))S={stars:0,t:{},log:[]};S.t=S.t&&typeof S.t=='object'?S.t:{};S.log=Array.isArray(S.log)?S.log:[];S.stars=+S.stars||0;Object.keys(S.t).forEach(k=>{const s=S.t[k]=S.t[k]&&typeof S.t[k]=='object'?S.t[k]:{};s.ok=+s.ok||0;s.ko=+s.ko||0;s.r=Array.isArray(s.r)?s.r:[];s.m=Array.isArray(s.m)?s.m:[]});
 const save=()=>{try{localStorage.setItem('verde1',JSON.stringify(S))}catch(e){}};
 const st=id=>S.t[id]||(S.t[id]={ok:0,ko:0,r:[],m:[]});
 function say(t,l){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang={it:'it-IT',pl:'pl-PL',en:'en-GB'}[l];u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
@@ -118,4 +118,4 @@ function parent(){const rows=WORLDS.map(w=>`<h3>${w.ic} ${w.s}</h3><table><tr><t
 $('#app').innerHTML=`<button class=back onclick=home()>⬅ Indietro</button><h2>Progressi di Verde</h2><p>⭐ ${S.stars} stelle · livello ${lv()}. Gli argomenti con più errori vengono proposti più spesso.</p>${rows}<h3>Ultimi errori</h3><table>${S.log.slice(0,15).map(e=>`<tr><td>${e.p}</td><td>${e.g||'–'}</td><td>${e.a}</td></tr>`).join('')||'<tr><td>Nessun errore, per ora!</td></tr>'}</table><button class=lock onclick="confirm('Cancellare tutti i progressi?')&&(S={stars:0,t:{},log:[]},save(),home())">Azzera progressi</button>`}
 home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><script src="extra.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v4.js"></script><script src="v5.js"></script><script src="v6.js"></script><script src="v7.js"></script><script src="v8.js"></script><script src="v9.js"></script><script src="v10.js"></script><script src="v11.js"></script><script src="v12.js"></script><script src="v13.js"></script><script src="v14.js"></script></body></html>
+</script><script src="extra.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v4.js"></script><script src="v5.js"></script><script src="v6.js"></script><script src="v7.js"></script><script src="v8.js"></script><script src="v9.js"></script><script src="v10.js"></script><script src="v11.js"></script><script src="v12.js"></script><script src="v13.js"></script><script src="v14.js"></script><script src="v15.js"></script><script src="v16.js"></script><script src="v17.js"></script><script src="v18.js"></script><script src="v19.js"></script></body></html>
