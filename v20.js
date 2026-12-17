@@ -1,0 +1,16 @@
+// v20: revisione lingue (abbinamenti parola-immagine), calendario dei giorni di gioco, effetti ridotti, riga della firma sui diplomi
+const repV=(l,id,old,nu)=>{const t=T[id];if(!t)return;t.pool=t.pool.map(i=>i[0]==old?nu:i);if(WM[l]){WM[l].delete(old);WM[l].set(nu[0],nu[2])}};
+repV('pl','pnat','trawa',['kaktus','','🌵']);repV('pl','pnat','ocean',['fala','','🌊']);repV('pl','pthg','lampa',['żarówka','','💡']);
+repV('en','enat','grass',['cactus','','🌵']);repV('en','enat','ocean',['wave','','🌊']);repV('en','ething','lamp',['light bulb','','💡']);repV('en','ecasa','bag',['backpack','','🎒']);
+// ---- calendario ----
+document.head.insertAdjacentHTML('beforeend','<style>.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal span{font-weight:bold;color:#456}.cal div{background:#f3faf6;border-radius:12px;padding:6px 2px;min-height:62px;font-size:15px;color:#17332a}.cal .on{background:#ffe9b0}.cal .td{outline:3px solid #2f8fe0}.cal b{display:block;font-size:22px}.cal small{display:block;font-size:12px}html.rm .snow,html.rm .cf,html.rm .sp{display:none!important}html.rm body::before,html.rm body::after{display:none!important}html.rm .ch,html.rm .fl,html.rm .mas,html.rm .mas2,html.rm .egg{animation:none!important}</style>');
+function calen(){th('');const d=new Date(),y=d.getFullYear(),m=d.getMonth(),pad=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate();let c='';for(let i=0;i<pad;i++)c+='<div style="background:none"></div>';for(let k=1;k<=nd;k++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(k).padStart(2,'0')}`,h=(S.h||{})[ds],n=h?Object.values(h).reduce((a,b)=>a+b,0):0;c+=`<div class="${n?'on':''} ${k==d.getDate()?'td':''}">${k}${n?`<b>🔥</b><small>${n}</small>`:''}</div>`}
+$('#app').innerHTML=`<button class=back onclick=home()>⬅ Indietro</button><div class=card><h2>📅 ${d.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</h2><div class=cal>${['L','M','M','G','V','S','D'].map(n=>`<span>${n}</span>`).join('')}${c}</div><p>🔥 giorni di fila: ${S.sk||1} · le fiamme mostrano le risposte giuste di ogni giorno</p></div>`}
+const _h20=home;home=function(){_h20();const e=[...document.querySelectorAll('.qcard')].find(x=>x.textContent.includes('Obiettivo della settimana'));if(e){e.style.cursor='pointer';e.onclick=calen;e.insertAdjacentHTML('beforeend','<small style="color:#667">tocca per il calendario</small>')}};
+// ---- effetti ridotti ----
+if(S.rm)document.documentElement.classList.add('rm');
+const _p20=parent;parent=function(){_p20();const p=$('#app').querySelector('p'),d=document.createElement('div');d.className='pnl';d.innerHTML=`<h3>Animazioni</h3><button onclick="S.rm=!S.rm;save();document.documentElement.classList.toggle('rm',!!S.rm);parent()">✨ Effetti ridotti (neve, nuvole, scintille): ${S.rm?'SÌ':'NO'}</button>`;if(p)p.after(d)};
+// ---- riga della firma sui diplomi ----
+CT.pl.sig='Podpis';CT.en.sig='Signature';CT.it.sig='Firma';CT.lg.sig='Firma';
+const _dc=drawCert;drawCert=function(w,l,c){const cv=_dc(w,l,c),x=cv.getContext('2d');x.strokeStyle='#8a8a8a';x.lineWidth=2;x.beginPath();x.moveTo(110,690);x.lineTo(380,690);x.stroke();x.fillStyle='#667';x.font='italic 20px Georgia, serif';x.textAlign='center';x.fillText((CT[w]||CT.it).sig||'',245,716);return cv};
+home();

@@ -25,7 +25,7 @@ vp('pl','pnat','Przyroda','🌋','Przyroda',[['las','','🌲'],['trawa','','🌱
 vp('en','enat','Nature','🌋','Nature',[['forest','','🌲'],['grass','','🌱'],['leaf','','🍃'],['volcano','','🌋'],['wind','','💨'],['storm','','⛈️'],['desert','','🏜️'],['island','','🏝️'],['planet','','🪐'],['fire','','🔥'],['ocean','','🌊'],['mountain','','⛰️']]);
 (()=>{[['pvoc','pzw','pje','pub','pza','ptr','pemo','pthg','pnat'],['ean','eco','efa','enu','ecasa','ezw','efru','ecl','ejob','etra','eemo','ething','enat']].forEach(ids=>{const sw=new Set,se=new Set;ids.forEach(id=>{const t=T[id];if(t&&t.pool)t.pool=t.pool.filter(i=>{if(sw.has(i[0])||se.has(i[2]))return false;sw.add(i[0]);se.add(i[2]);return true})})})})();
 // ---- controllo automatico sul tablet ----
-const VER=21;
+const VER=22;
 function selfTest(){let bad=0,n=0;const m=[];WORLDS.forEach(w=>w.t.forEach(id=>{n++;const t=T[id];if(!t){bad++;m.push('manca '+id);return}for(let r=0;r<30;r++){try{const q=t.g?t.g(r):t.b(t.pool[r%t.pool.length],t.pool);if(q.type!='w'&&(!q.o||!q.o.includes(q.a)||new Set(q.o).size!=q.o.length)){bad++;m.push('opzioni '+id);break}}catch(e){bad++;m.push('errore '+id);break}}}));
 let ls=1;try{localStorage.setItem('t','1');localStorage.removeItem('t')}catch(e){ls=0}
 return`${bad?'⚠️':'✅'} ${n} argomenti controllati, ${bad} problemi${m.length?' ('+m.slice(0,5).join(', ')+')':''}. Memoria: ${ls?'ok':'non disponibile'}. Voce: ${window.speechSynthesis?'ok':'assente'}.`}
